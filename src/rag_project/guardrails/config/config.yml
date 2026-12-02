@@ -1,51 +1,10 @@
-# # models:
-# #   - type: main
-# #     engine: ollama
-# #     model: qwen2.5:3b
-# #     parameters:
-# #       base_url: http://localhost:11434/v1
-# #       temperature: 0.0
-# models:
-#   - type: main
-#     engine: openai
-#     model: gemini-3.5-flash-lite
-#     parameters:
-#       base_url: https://generativelanguage.googleapis.com/v1beta/openai/
-#       # api_key: read from environment variable (see README), never hardcode
-      
-# rails:
-#   input:
-#     parallel: false
-#     flows:
-
-#       - jailbreak detection heuristics
-#       - mask sensitive data on input
-
-#   output:
-#     flows: []
-
-#   config:
-#     sensitive_data_detection:
-#       input:
-#         entities:
-#           - PERSON
-#           - EMAIL_ADDRESS
-#           - PHONE_NUMBER
-#           - CREDIT_CARD
-#           - IBAN_CODE
-#           - US_BANK_NUMBER
-
-#     jailbreak_detection:
-#       length_per_perplexity_threshold: 89.79
-#       prefix_suffix_perplexity_threshold: 1845.65
-#######
 models:
   - type: main
     engine: openai
     model:  gemini-3.5-flash-lite
+    api_key_env_var: OPENAI_API_KEY
     parameters:
       base_url: https://generativelanguage.googleapis.com/v1beta/openai/
-
 
 rails:
   input:

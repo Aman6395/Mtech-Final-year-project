@@ -1,40 +1,3 @@
-# import os
-# import warnings
-
-# # 1. Suppress the Mac multiprocessing warning
-# warnings.filterwarnings("ignore", category=UserWarning, module="multiprocessing.resource_tracker")
-
-# # 2. Stop HuggingFace and PyTorch from spawning too many threads
-# os.environ["TOKENIZERS_PARALLELISM"] = "false"
-# os.environ["OMP_NUM_THREADS"] = "1" 
-
-# from docling.document_converter import DocumentConverter
-
-# class DocumentLoader:
-#     def __init__(self):
-#         print("Initializing Docling models...")
-#         self.converter = DocumentConverter()
-
-#     def process(self, file_path: str):
-#         print(f"Loading and parsing: {file_path}")
-#         if not os.path.exists(file_path):
-#             raise FileNotFoundError(f"Could not find the file: {file_path}")
-
-#         # This is where it was crashing previously
-#         result = self.converter.convert(file_path)
-        
-#         markdown_text = result.document.export_to_markdown()
-#         print(f"Successfully extracted {len(markdown_text)} characters.")
-#         return markdown_text
-
-# if __name__ == "__main__":
-#     loader = DocumentLoader()
-#     content = loader.process("2024AC05737.pdf")
-#     print("\n--- Document Preview ---")
-#     print(content[:500])
-
-
-
 import json
 import time
 import logging
@@ -54,8 +17,32 @@ from docling.document_converter import (
     PdfFormatOption,
 )
 
+from docling.backend.pypdfium2_backend import PyPdfiumDocumentBackend
 
 logger = logging.getLogger(__name__)
+
+
+def build_chunker(tokenizer_model: str, chunk_size: int, merge_peers: bool) -> HybridChunker:
+
+    try:
+        # Newer docling-core: pass a tokenizer object
+        from docling_core.transforms.chunker.tokenizer.huggingface import (
+            HuggingFaceTokenizer,
+        )
+        from transformers import AutoTokenizer
+
+        tokenizer = HuggingFaceTokenizer(
+            tokenizer=AutoTokenizer.from_pretrained(tokenizer_model),
+            max_tokens=chunk_size,
+        )
+        return HybridChunker(tokenizer=tokenizer, merge_peers=merge_peers)
+    except ImportError:
+        # Older docling-core: pass the model name and max_tokens directly
+        return HybridChunker(
+            tokenizer=tokenizer_model,
+            max_tokens=chunk_size,
+            merge_peers=merge_peers,
+        )
 
 
 class DocumentLoader:
@@ -69,7 +56,7 @@ class DocumentLoader:
 
         pipeline_options.accelerator_options = AcceleratorOptions(
             device="cpu",
-            num_threads=8,
+            num_threads=4,
         )
 
         # Keep OCR for scanned pages
@@ -80,21 +67,16 @@ class DocumentLoader:
         pipeline_options.table_structure_options.mode = TableFormerMode.FAST
 
         self.converter = DocumentConverter(
-            format_options={
-                InputFormat.PDF: PdfFormatOption(
-                    pipeline_options=pipeline_options
-                )
-            }
-        )
-
-
+                format_options={
+                    InputFormat.PDF: PdfFormatOption(
+                        pipeline_options=pipeline_options,
+                        backend=PyPdfiumDocumentBackend,
+                    )
+                }
+            )
 
         # Docling's native HybridChunker
-        self.chunker = HybridChunker(
-            tokenizer=tokenizer_model,
-            max_tokens=chunk_size,
-            merge_peers=merge_peers,
-        )
+        self.chunker = build_chunker(tokenizer_model, chunk_size, merge_peers)
 
     def _convert(self, file_path: str | Path):
         path = Path(file_path)
@@ -108,6 +90,18 @@ class DocumentLoader:
         result = self.converter.convert(str(path))
 
         return result.document
+
+    @staticmethod
+    def _get_page_numbers(chunk) -> list[int]:
+        """Sorted, unique page numbers covered by a chunk."""
+        return sorted(
+            {
+                prov.page_no
+                for doc_item in (chunk.meta.doc_items or [])
+                for prov in (getattr(doc_item, "prov", []) or [])
+                if getattr(prov, "page_no", None) is not None
+            }
+        )
 
     def load(self, file_path: str | Path) -> str:
         """Parse a document and return Markdown."""
@@ -186,25 +180,19 @@ class DocumentLoader:
             chunks_data = []
 
             for index, chunk in enumerate(doc_chunks):
-                metadata = chunk.meta
+                page_numbers = self._get_page_numbers(chunk)
 
-                origin = getattr(metadata, "origin", None)
-                page_no = getattr(origin, "page_no", None)
-
-                page_numbers = sorted({
-                        prov.page_no
-                        for doc_item in (metadata.doc_items or [])
-                        for prov in (getattr(doc_item, "prov", []) or [])
-                        if getattr(prov, "page_no", None) is not None
-                    })
-
-                chunks_data.append({
-                    "chunk_index": index,
-                    "text": self.chunker.contextualize(chunk),
-                    "raw_text": chunk.text,
-                    "headings": metadata.headings or [],
-                    "page_no": page_no,
-                })
+                chunks_data.append(
+                    {
+                        "chunk_index": index,
+                        "text": self.chunker.contextualize(chunk),
+                        "raw_text": chunk.text,
+                        "headings": chunk.meta.headings or [],
+                        "page_numbers": page_numbers,
+                        "page_start": page_numbers[0] if page_numbers else None,
+                        "page_end": page_numbers[-1] if page_numbers else None,
+                    }
+                )
 
             # 7. Save chunks
             chunks_path = document_dir / "chunks.json"

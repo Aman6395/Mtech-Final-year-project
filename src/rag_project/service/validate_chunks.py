@@ -31,7 +31,7 @@ missing_headings = [
 ]
 
 missing_pages = [
-    c["chunk_index"] for c in chunks if c["page_no"] is None
+    c["chunk_index"] for c in chunks if not c.get("page_numbers")
 ]
 
 print("Total chunks:", len(chunks))

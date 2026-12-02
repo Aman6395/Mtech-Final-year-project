@@ -1,0 +1,152 @@
+{
+    "source": "2024AC05737.pdf",
+    "total_chunks": 11,
+    "chunker": "Docling HybridChunker",
+    "chunks": [
+        {
+            "chunk_index": 0,
+            "text": "Contents\n1., 1 = Broad Area of Work. 1., 2 = 3. 2., 1 = Background. 2., 2 = 3. 3., 1 = Objectives. 3., 2 = 3. 4., 1 = Scope of Work. 4., 2 = 4. 5., 1 = Plan of Work. 5., 2 = 4. 6., 1 = Literature References. 6., 2 = 5. 7., 1 = Particulars of the Supervisor and Examiner. 7., 2 = 6. 8., 1 = Remarks of the Supervisor. 8., 2 = 6",
+            "raw_text": "1., 1 = Broad Area of Work. 1., 2 = 3. 2., 1 = Background. 2., 2 = 3. 3., 1 = Objectives. 3., 2 = 3. 4., 1 = Scope of Work. 4., 2 = 4. 5., 1 = Plan of Work. 5., 2 = 4. 6., 1 = Literature References. 6., 2 = 5. 7., 1 = Particulars of the Supervisor and Examiner. 7., 2 = 6. 8., 1 = Remarks of the Supervisor. 8., 2 = 6",
+            "headings": [
+                "Contents"
+            ],
+            "page_numbers": [
+                2
+            ],
+            "page_start": 2,
+            "page_end": 2
+        },
+        {
+            "chunk_index": 1,
+            "text": "1 . Broad Area of Work\nThis dissertation lies at the intersection of Natural Language Processing (NLP), Information Retrieval, and Generative AI. The project explores the development of an intelligent document processing system that utilizes a Retrieval-Augmented Generation (RAG) architecture to accurately query and extract insights from unstructured PDF documents. The proposed system also incorporates privacy-preserving mechanisms through automated detection and redaction of Personally Identifiable Information (PII) in document content and retrieved contexts before passing information to the generative language model, ensuring that enterprise document processing is both highly accurate and privacy-compliant.",
+            "raw_text": "This dissertation lies at the intersection of Natural Language Processing (NLP), Information Retrieval, and Generative AI. The project explores the development of an intelligent document processing system that utilizes a Retrieval-Augmented Generation (RAG) architecture to accurately query and extract insights from unstructured PDF documents. The proposed system also incorporates privacy-preserving mechanisms through automated detection and redaction of Personally Identifiable Information (PII) in document content and retrieved contexts before passing information to the generative language model, ensuring that enterprise document processing is both highly accurate and privacy-compliant.",
+            "headings": [
+                "1 . Broad Area of Work"
+            ],
+            "page_numbers": [
+                3
+            ],
+            "page_start": 3,
+            "page_end": 3
+        },
+        {
+            "chunk_index": 2,
+            "text": "2 . Background\nEnterprises and organizations frequently struggle to extract precise information from massive volumes of unstructured documents, such as PDFs, technical manuals, and operational reports. Current methods present several challenges:\n- Traditional keyword-based search lacks semantic understanding, leading to poor retrieval accuracy and high manual search times.\n- Standalone Large Language Models (LLMs) are prone to \"hallucinations\" when queried on proprietary or domain-specific data not present in their training set.\n- Processing internal documents often exposes sensitive personal data (PII), creating critical privacy and compliance risks.\nRecent advancements in dense vector embeddings, vector databases, and RAG frameworks enable the creation of systems that ground LLM responses in factual, retrieved context. This project leverages these advances to build a secure, highly accurate generative Q&A pipeline that understands semantic intent while automatically mitigating data privacy risks through token-classification redaction..",
+            "raw_text": "Enterprises and organizations frequently struggle to extract precise information from massive volumes of unstructured documents, such as PDFs, technical manuals, and operational reports. Current methods present several challenges:\n- Traditional keyword-based search lacks semantic understanding, leading to poor retrieval accuracy and high manual search times.\n- Standalone Large Language Models (LLMs) are prone to \"hallucinations\" when queried on proprietary or domain-specific data not present in their training set.\n- Processing internal documents often exposes sensitive personal data (PII), creating critical privacy and compliance risks.\nRecent advancements in dense vector embeddings, vector databases, and RAG frameworks enable the creation of systems that ground LLM responses in factual, retrieved context. This project leverages these advances to build a secure, highly accurate generative Q&A pipeline that understands semantic intent while automatically mitigating data privacy risks through token-classification redaction..",
+            "headings": [
+                "2 . Background"
+            ],
+            "page_numbers": [
+                3
+            ],
+            "page_start": 3,
+            "page_end": 3
+        },
+        {
+            "chunk_index": 3,
+            "text": "3. Objectives\nThe objectives of my project are as follows:\n- To design and develop an end-to-end Retrieval-Augmented Generation (RAG) pipeline for semantic search and automated question-answering over PDF\ndocuments.\n- To extract, chunk, and convert document text into dense semantic embeddings using Sentence Transformers.\n- To implement a high-performance similarity search and retrieval mechanism utilizing FAISS vector indexing.\n- To implement guardrails for the automated detection and redaction of PII within retrieved document contexts.\n- To synthesize context-aware, accurate responses using generative LLMs based solely on the securely retrieved data.\n- To deploy the integrated RAG and redaction pipeline as a scalable, real-time FastAPI microservice.",
+            "raw_text": "The objectives of my project are as follows:\n- To design and develop an end-to-end Retrieval-Augmented Generation (RAG) pipeline for semantic search and automated question-answering over PDF\ndocuments.\n- To extract, chunk, and convert document text into dense semantic embeddings using Sentence Transformers.\n- To implement a high-performance similarity search and retrieval mechanism utilizing FAISS vector indexing.\n- To implement guardrails for the automated detection and redaction of PII within retrieved document contexts.\n- To synthesize context-aware, accurate responses using generative LLMs based solely on the securely retrieved data.\n- To deploy the integrated RAG and redaction pipeline as a scalable, real-time FastAPI microservice.",
+            "headings": [
+                "3. Objectives"
+            ],
+            "page_numbers": [
+                3,
+                4
+            ],
+            "page_start": 3,
+            "page_end": 4
+        },
+        {
+            "chunk_index": 4,
+            "text": "4 . Scope of Work\nThe scope of work involves independently designing, developing, and evaluating the end-to-end pipeline covering the following modules:\n- Data Ingestion & Preprocessing: Automatically parse unstructured PDF documents, then chunk and clean text using Python to prepare the data for embedding generation.\n- Vectorization & Indexing: Generating semantic embeddings for document chunks using Sentence Transformers and constructing a highly efficient FAISS index for rapid semantic similarity search.\n- Context Retrieval: Developing a retrieval engine that maps user queries to the most semantically relevant document chunks within the vector database.\n- PII Redaction Module: Implementing Guardrails to identify and stop sensitive entities (e.g., names, IDs, contacts) in the retrieved context before generation.\n- Generative Q&A: Integrate an LLM to formulate precise, natural-language answers strictly constrained to the retrieved and redacted context.\n- Deployment: Packaging the integrated RAG and PII redaction pipeline as a modular RESTful service using FastAPI, enabling integration with external applications and\nuser interfaces.",
+            "raw_text": "The scope of work involves independently designing, developing, and evaluating the end-to-end pipeline covering the following modules:\n- Data Ingestion & Preprocessing: Automatically parse unstructured PDF documents, then chunk and clean text using Python to prepare the data for embedding generation.\n- Vectorization & Indexing: Generating semantic embeddings for document chunks using Sentence Transformers and constructing a highly efficient FAISS index for rapid semantic similarity search.\n- Context Retrieval: Developing a retrieval engine that maps user queries to the most semantically relevant document chunks within the vector database.\n- PII Redaction Module: Implementing Guardrails to identify and stop sensitive entities (e.g., names, IDs, contacts) in the retrieved context before generation.\n- Generative Q&A: Integrate an LLM to formulate precise, natural-language answers strictly constrained to the retrieved and redacted context.\n- Deployment: Packaging the integrated RAG and PII redaction pipeline as a modular RESTful service using FastAPI, enabling integration with external applications and\nuser interfaces.",
+            "headings": [
+                "4 . Scope of Work"
+            ],
+            "page_numbers": [
+                4,
+                5
+            ],
+            "page_start": 4,
+            "page_end": 5
+        },
+        {
+            "chunk_index": 5,
+            "text": "5. Plan of Work\nLiterature Review & Problem Definition, Start Date-End Date = 10 Nov – 20 Nov 2026. Literature Review & Problem Definition, Work to be done = Study existing RAG architectures, document processing techniques, semantic search, embedding models, and LLMs; define problem statement, system architecture, and technology stack.. Data Collection & Document Preprocessing, Start Date-End Date = 21 Nov – 5 Dec 2026. Data Collection & Document Preprocessing, Work to be done = Collect sample PDF, DOCX, and TXT documents; implement document upload, text extraction, cleaning, normalization, and preprocessing. Document Chunking & Embedding Generation, Start Date-End Date = 6 Dec – 15 Dec 2026. Document Chunking & Embedding Generation, Work to be done = pipeline. Implement text chunking with configurable chunk sizes and overlap, embedding models, and generate vector representations.. Vector Database & Semantic Retrieval, Start Date-End Date = 16 Dec – 31 Dec 2026. Vector Database & Semantic Retrieval, Work to be done = Integrate FAISS/ChromaDB for vector storage and indexing, implement semantic similarity search, query embedding, and Top-K relevant document retrieval.. RAG Integration, Guardrail Implementation & Performance Evaluation, Start Date-End Date = 1 Jan – 15 Jan 2027. RAG Integration, Guardrail Implementation & Performance Evaluation, Work to be done = Integrate the retrieval pipeline with an LLM; implement context-aware question answering and source attribution; evaluate retrieval accuracy, answer relevance, Guardrails, faithfulness, and response latency.. Deployment & Documentation, Start Date-End Date = 16 Jan – 28 Jan 2027. Deployment & Documentation, Work to be done = Develop the application pipeline to convert it into microservices using FastAPI, and finalize the report and project documentation.",
+            "raw_text": "Literature Review & Problem Definition, Start Date-End Date = 10 Nov – 20 Nov 2026. Literature Review & Problem Definition, Work to be done = Study existing RAG architectures, document processing techniques, semantic search, embedding models, and LLMs; define problem statement, system architecture, and technology stack.. Data Collection & Document Preprocessing, Start Date-End Date = 21 Nov – 5 Dec 2026. Data Collection & Document Preprocessing, Work to be done = Collect sample PDF, DOCX, and TXT documents; implement document upload, text extraction, cleaning, normalization, and preprocessing. Document Chunking & Embedding Generation, Start Date-End Date = 6 Dec – 15 Dec 2026. Document Chunking & Embedding Generation, Work to be done = pipeline. Implement text chunking with configurable chunk sizes and overlap, embedding models, and generate vector representations.. Vector Database & Semantic Retrieval, Start Date-End Date = 16 Dec – 31 Dec 2026. Vector Database & Semantic Retrieval, Work to be done = Integrate FAISS/ChromaDB for vector storage and indexing, implement semantic similarity search, query embedding, and Top-K relevant document retrieval.. RAG Integration, Guardrail Implementation & Performance Evaluation, Start Date-End Date = 1 Jan – 15 Jan 2027. RAG Integration, Guardrail Implementation & Performance Evaluation, Work to be done = Integrate the retrieval pipeline with an LLM; implement context-aware question answering and source attribution; evaluate retrieval accuracy, answer relevance, Guardrails, faithfulness, and response latency.. Deployment & Documentation, Start Date-End Date = 16 Jan – 28 Jan 2027. Deployment & Documentation, Work to be done = Develop the application pipeline to convert it into microservices using FastAPI, and finalize the report and project documentation.",
+            "headings": [
+                "5. Plan of Work"
+            ],
+            "page_numbers": [
+                5
+            ],
+            "page_start": 5,
+            "page_end": 5
+        },
+        {
+            "chunk_index": 6,
+            "text": "6. Literature References\nThe state of the art is the base for any successful research project. In the current project, the literature on the new domain of conversational information retrieval is considered. The following are the journals from the preliminary literature review.\n- [1] Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\n- [2] Reimers & Gurevych (2019), Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks\n- [3] Karpukhin et al. (2020), Dense Passage Retrieval for Open-Domain Question Answering\n- [4] Johnson, Douze & Jégou (2017), Billion-scale similarity search with GPUs\n- [5] Izacard & Grave (2021), Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+            "raw_text": "The state of the art is the base for any successful research project. In the current project, the literature on the new domain of conversational information retrieval is considered. The following are the journals from the preliminary literature review.\n- [1] Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\n- [2] Reimers & Gurevych (2019), Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks\n- [3] Karpukhin et al. (2020), Dense Passage Retrieval for Open-Domain Question Answering\n- [4] Johnson, Douze & Jégou (2017), Billion-scale similarity search with GPUs\n- [5] Izacard & Grave (2021), Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+            "headings": [
+                "6. Literature References"
+            ],
+            "page_numbers": [
+                6
+            ],
+            "page_start": 6,
+            "page_end": 6
+        },
+        {
+            "chunk_index": 7,
+            "text": "7 . Particulars of the Supervisor and Examiner\nName, Supervisor = Ashu Jain. Name, Additional Examiner = Ditesh, Balakrishna Poojari. Qualification, Supervisor = B.Tech in Electronics and Communication Engineering. Qualification, Additional Examiner = B.E. - Computer. Designation, Supervisor = Manager, Lead AI and Data Science Engineer II. Designation, Additional Examiner = Senior Consultant. Employing Organization and Location, Supervisor = Deloitte Consulting India Private Limited, Pune. Employing Organization and Location, Additional Examiner = Deloitte Consulting India Private  Limited, Mumbai. Phone No.(with  STD Code), Supervisor = 9004440422. Phone No.(with  STD Code), Additional Examiner = 7507839514. Email Address, Supervisor = Ashujain2@deloitte.com. Email Address, Additional Examiner = dbalakrishnapooja@deloitte.com",
+            "raw_text": "Name, Supervisor = Ashu Jain. Name, Additional Examiner = Ditesh, Balakrishna Poojari. Qualification, Supervisor = B.Tech in Electronics and Communication Engineering. Qualification, Additional Examiner = B.E. - Computer. Designation, Supervisor = Manager, Lead AI and Data Science Engineer II. Designation, Additional Examiner = Senior Consultant. Employing Organization and Location, Supervisor = Deloitte Consulting India Private Limited, Pune. Employing Organization and Location, Additional Examiner = Deloitte Consulting India Private  Limited, Mumbai. Phone No.(with  STD Code), Supervisor = 9004440422. Phone No.(with  STD Code), Additional Examiner = 7507839514. Email Address, Supervisor = Ashujain2@deloitte.com. Email Address, Additional Examiner = dbalakrishnapooja@deloitte.com",
+            "headings": [
+                "7 . Particulars of the Supervisor and Examiner"
+            ],
+            "page_numbers": [
+                7
+            ],
+            "page_start": 7,
+            "page_end": 7
+        },
+        {
+            "chunk_index": 8,
+            "text": "8. Remarks of the Supervisor\nThis Project work addresses a critical industry challenge: enabling secure, accurate, and rapid information retrieval from proprietary unstructured data. By combining robust RAG architectures (FAISS, Sentence Transformers) with automated PII redaction models, the proposed system effectively solves the dual problems of LLM hallucination and data privacy. The project demonstrates strong technical depth in NLP, vector search systems, and LLMs. It is expected to deliver a scalable, highly practical solution with measurable improvements in document querying efficiency and compliance management.",
+            "raw_text": "This Project work addresses a critical industry challenge: enabling secure, accurate, and rapid information retrieval from proprietary unstructured data. By combining robust RAG architectures (FAISS, Sentence Transformers) with automated PII redaction models, the proposed system effectively solves the dual problems of LLM hallucination and data privacy. The project demonstrates strong technical depth in NLP, vector search systems, and LLMs. It is expected to deliver a scalable, highly practical solution with measurable improvements in document querying efficiency and compliance management.",
+            "headings": [
+                "8. Remarks of the Supervisor"
+            ],
+            "page_numbers": [
+                7
+            ],
+            "page_start": 7,
+            "page_end": 7
+        },
+        {
+            "chunk_index": 9,
+            "text": "Information about the Supervisor:\nName: Ashu Jain\nDesignation: Manager, Lead AI and Data Science Engineer II",
+            "raw_text": "Name: Ashu Jain\nDesignation: Manager, Lead AI and Data Science Engineer II",
+            "headings": [
+                "Information about the Supervisor:"
+            ],
+            "page_numbers": [
+                7
+            ],
+            "page_start": 7,
+            "page_end": 7
+        },
+        {
+            "chunk_index": 10,
+            "text": "AIMLCZG628T: PROJECT WORK OUTLINE\nSTUDENT ID No., 1 = 2024AC05737. NAME OF THE STUDENT, 1 = Aman Babbar. 2024AC05737@wilp.bits-pilani.ac.in, 1 = STUDENT'S EMAIL ADDRESS. Deloitte Consulting India Private Limited,  Bengaluru, 1 = STUDENT'S EMPLOYING ORGANIZATION & LOCATION. SUPERVISOR'S NAME, 1 = Ashu Jain. , 1 = SUPERVISOR'S EMPLOYING ORGANIZATION & LOCATION  Deloitte Consulting India Private Limited, Pune. Ashujain2@deloitte.com, 1 = SUPERVISOR'S EMAIL ADDRESS. Ditesh, Balakrishna Poojari ADDITIONAL EXAMINER'S EMPLOYING, 1 = ADDITIONAL EXAMINER'S NAME. ORGANIZATION & LOCATION  ADDITIONAL EXAMINER'S EMAIL ADDRESS, 1 = Deloitte Consulting India Private Limited, Mumbai dbalakrishnapooja@deloitte.com. DISSERTATION / PROJECT / PROJECT WORK TITLE, 1 = RAG System Implementation for Document Processing\nPlease prepare the outline as a separate document with the following sections, along with the above identification information.\n1. Cover Page with Student ID No., Name, Course Number, Course Title and Dissertation / Project / Project Work Title, Broad Academic Area of Work.\n2. Background (Relevance of the Project to the current work environment in the employing organization)\n3. Objectives\n4. Scope of Work (To be done by the student independently)\n5. Plan of Work (Work to be done during the semester)\n6. Literature References\n7. Particulars of the Supervisor and Additional Examiner\n8. Remarks of the Supervisor\nSignature of Student, 1 = Signature of Supervisor. Signature of Student, 2 = Signature of Additional Examiner. Name: Aman Babbar, 1 = Name: Ashu Jain. Name: Aman Babbar, 2 = Name: Ditesh ,  Balakrishna Poojari",
+            "raw_text": "STUDENT ID No., 1 = 2024AC05737. NAME OF THE STUDENT, 1 = Aman Babbar. 2024AC05737@wilp.bits-pilani.ac.in, 1 = STUDENT'S EMAIL ADDRESS. Deloitte Consulting India Private Limited,  Bengaluru, 1 = STUDENT'S EMPLOYING ORGANIZATION & LOCATION. SUPERVISOR'S NAME, 1 = Ashu Jain. , 1 = SUPERVISOR'S EMPLOYING ORGANIZATION & LOCATION  Deloitte Consulting India Private Limited, Pune. Ashujain2@deloitte.com, 1 = SUPERVISOR'S EMAIL ADDRESS. Ditesh, Balakrishna Poojari ADDITIONAL EXAMINER'S EMPLOYING, 1 = ADDITIONAL EXAMINER'S NAME. ORGANIZATION & LOCATION  ADDITIONAL EXAMINER'S EMAIL ADDRESS, 1 = Deloitte Consulting India Private Limited, Mumbai dbalakrishnapooja@deloitte.com. DISSERTATION / PROJECT / PROJECT WORK TITLE, 1 = RAG System Implementation for Document Processing\nPlease prepare the outline as a separate document with the following sections, along with the above identification information.\n1. Cover Page with Student ID No., Name, Course Number, Course Title and Dissertation / Project / Project Work Title, Broad Academic Area of Work.\n2. Background (Relevance of the Project to the current work environment in the employing organization)\n3. Objectives\n4. Scope of Work (To be done by the student independently)\n5. Plan of Work (Work to be done during the semester)\n6. Literature References\n7. Particulars of the Supervisor and Additional Examiner\n8. Remarks of the Supervisor\nSignature of Student, 1 = Signature of Supervisor. Signature of Student, 2 = Signature of Additional Examiner. Name: Aman Babbar, 1 = Name: Ashu Jain. Name: Aman Babbar, 2 = Name: Ditesh ,  Balakrishna Poojari",
+            "headings": [
+                "AIMLCZG628T: PROJECT WORK OUTLINE"
+            ],
+            "page_numbers": [
+                8
+            ],
+            "page_start": 8,
+            "page_end": 8
+        }
+    ]
+}

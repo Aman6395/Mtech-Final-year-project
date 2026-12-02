@@ -1,0 +1,34 @@
+{
+    "source": "sample.pdf",
+    "total_chunks": 38,
+    "chunker": "Docling HybridChunker",
+    "chunks": [
+        {
+            "chunk_index": 0,
+            "text": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis\nBirgit Pfitzmann IBM Research Rueschlikon, Switzerland bpf@zurich.ibm.com Christoph Auer IBM Research Rueschlikon, Switzerland cau@zurich.ibm.com Michele Dolfi IBM Research Rueschlikon, Switzerland dol@zurich.ibm.com\nAhmed S. Nassar IBM Research\nRueschlikon, Switzerland ahn@zurich.ibm.com Peter Staar IBM Research Rueschlikon, Switzerland taa@zurich.ibm.com\nFigure 1: Four examples of complex page layouts across different document categories",
+            "raw_text": "Birgit Pfitzmann IBM Research Rueschlikon, Switzerland bpf@zurich.ibm.com Christoph Auer IBM Research Rueschlikon, Switzerland cau@zurich.ibm.com Michele Dolfi IBM Research Rueschlikon, Switzerland dol@zurich.ibm.com\nAhmed S. Nassar IBM Research\nRueschlikon, Switzerland ahn@zurich.ibm.com Peter Staar IBM Research Rueschlikon, Switzerland taa@zurich.ibm.com\nFigure 1: Four examples of complex page layouts across different document categories",
+            "headings": [
+                "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis"
+            ],
+            "page_numbers": [
+                1
+            ],
+            "page_start": 1,
+            "page_end": 1
+        },
+        {
+            "chunk_index": 1,
+            "text": "KEYWORDS\nPDF document conversion, layout segmentation, object-detection, data set, Machine Learning",
+            "raw_text": "PDF document conversion, layout segmentation, object-detection, data set, Machine Learning",
+            "headings": [
+                "KEYWORDS"
+            ],
+            "page_numbers": [
+                1
+            ],
+            "page_start": 1,
+            "page_end": 1
+        }
+       
+    ]
+}

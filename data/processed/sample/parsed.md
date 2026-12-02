@@ -2,9 +2,9 @@
 
 Birgit Pfitzmann IBM Research Rueschlikon, Switzerland bpf@zurich.ibm.com Christoph Auer IBM Research Rueschlikon, Switzerland cau@zurich.ibm.com Michele Dolfi IBM Research Rueschlikon, Switzerland dol@zurich.ibm.com
 
-Ahmed S. Nassar IBM Research Rueschlikon, Switzerland
+Ahmed S. Nassar IBM Research
 
-ahn@zurich.ibm.com Peter Staar IBM Research Rueschlikon, Switzerland taa@zurich.ibm.com
+Rueschlikon, Switzerland ahn@zurich.ibm.com Peter Staar IBM Research Rueschlikon, Switzerland taa@zurich.ibm.com
 
 Figure 1: Four examples of complex page layouts across different document categories
 
@@ -16,7 +16,7 @@ PDF document conversion, layout segmentation, object-detection, data set, Machin
 
 ## ACM Reference Format:
 
-Birgit Pfitzmann, Christoph Auer, Michele Dolfi, Ahmed S. Nassar, and Peter Staar. 2022. DocLayNet: A Large Human-Annotated Dataset for DocumentLayout Analysis. In Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '22), August 14-18, 2022, Washington, DC, USA. ACM, New York, NY, USA, 9 pages. https://doi.org/10.1145/ 3534678.3539043
+Birgit Pfitzmann, Christoph Auer, Michele Dolfi, Ahmed S. Nassar, and Peter Staar. 2022. DocLayNet: A Large Human-Annotated Dataset for DocumentLayout Analysis. In Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '22), August 14–18, 2022, Washington, DC, USA. ACM, New York, NY, USA, 9 pages. https://doi.org/10.1145/ 3534678.3539043
 
 ## ABSTRACT
 
@@ -24,19 +24,23 @@ Accurate document layout analysis is a key requirement for highquality PDF docum
 
 ## CCS CONCEPTS
 
-· Information systems → Document structure; · Applied computing → Document analysis; · Computing methodologies → Machine learning; Computer vision; Object detection;
+· Information systems→Document structure;· Applied computing → Document analysis; · Computing methodologies → Machine learning; Computer vision; Object detection;
 
 Permission to make digital or hard copies of part or all of this work for personal or classroom use is granted without fee provided that copies are not made or distributed for profit or commercial advantage and that copies bear this notice and the full citation on the first page. Copyrights for third-party components of this work must be honored. For all other uses, contact the owner/author(s).
 
-KDD '22, August 14-18, 2022, Washington, DC, USA
+KDD '22, August 14–18, 2022, Washington, DC, USA
 
 © 2022 Copyright held by the owner/author(s).
 
 ACM ISBN 978-1-4503-9385-0/22/08.
 
+https://doi.org/10.1145/3534678.3539043
+
+KDD '22, August 14–18, 2022, Washington, DC, USA Birgit Pfitzmann, Christoph Auer, Michele Dolfi, Ahmed S. Nassar, and Peter Staar
+
 ## 1 INTRODUCTION
 
-Despite the substantial improvements achieved with machine-learning (ML) approaches and deep neural networks in recent years, document conversion remains a challenging problem, as demonstrated by the numerous public competitions held on this topic [1-4]. The challenge originates from the huge variability in PDF documents regarding layout, language and formats (scanned, programmatic or a combination of both). Engineering a single ML model that can be applied on all types of documents and provides high-quality layout segmentation remains to this day extremely challenging [5]. To highlight the variability in document layouts, we show a few example documents from the DocLayNet dataset in Figure 1.
+Despite the substantial improvements achieved with machine-learning (ML) approaches and deep neural networks in recent years, document conversion remains a challenging problem, as demonstrated by the numerous public competitions held on this topic [1–4]. The challenge originates from the huge variability in PDF documents regarding layout, language and formats (scanned, programmatic or a combination of both). Engineering a single ML model that can be applied on all types of documents and provides high-quality layout segmentation remains to this day extremely challenging [5]. To highlight the variability in document layouts, we show a few example documents from the DocLayNet dataset in Figure 1.
 
 A key problem in the process of document conversion is to understand the structure of a single document page, i.e. which segments of text should be grouped together in a unit. To train models for this task, there are currently two large datasets available to the community, PubLayNet [6] and DocBank [7]. They were introduced in 2019 and 2020 respectively and significantly accelerated the implementation of layout detection and segmentation models due to their sizes of 300K and 500K ground-truth pages. These sizes were achieved by leveraging an automation approach. The benefit of automated ground-truth generation is obvious: one can generate large ground-truth datasets at virtually no cost. However, the automation introduces a constraint on the variability in the dataset, because corresponding structured source data must be available. PubLayNet and DocBank were both generated from scientific document repositories (PubMed and arXiv), which provide XML or LATEX sources. Those scientific documents present a limited variability in their layouts, because they are typeset in uniform templates provided by the publishers. Obviously, documents such as technical manuals, annual company reports, legal text, government tenders, etc. have very different and partially unique layouts. As a consequence, the layout predictions obtained from models trained on PubLayNet or DocBank is very reasonable when applied on scientific documents. However, for more artistic or free-style layouts, we see sub-par prediction quality from these models, which we demonstrate in Section 5.
 
@@ -47,9 +51,10 @@ In this paper, we present the DocLayNet dataset. It provides pageby-page layout 
 - (3) Detailed Label Set: We define 11 class labels to distinguish layout features in high detail. PubLayNet provides 5 labels; DocBank provides 13, although not a superset of ours.
 - (4) Redundant Annotations: A fraction of the pages in the DocLayNet data set carry more than one human annotation.
 
-[1 https://developer.ibm.com/exchanges/data/all/doclaynet](https://developer.ibm.com/exchanges/data/all/doclaynet)
+1 https://developer.ibm.com/exchanges/data/all/doclaynet
 
-- This enables experimentation with annotation uncertainty and quality control analysis.
+This enables experimentation with annotation uncertainty and quality control analysis.
+
 - (5) Pre-defined Train-, Test- &amp; Validation-set: Like DocBank, we provide fixed train-, test- &amp; validation-sets to ensure proportional representation of the class-labels. Further, we prevent leakage of unique layouts across sets, which has a large effect on model accuracy scores.
 
 All aspects outlined above are detailed in Section 3. In Section 4, we will elaborate on how we designed and executed this large-scale human annotation campaign. We will also share key insights and lessons learned that might prove helpful for other parties planning to set up annotation campaigns.
@@ -58,13 +63,13 @@ In Section 5, we will present baseline accuracy numbers for a variety of object 
 
 ## 2 RELATED WORK
 
-While early approaches in document-layout analysis used rulebased algorithms and heuristics [8], the problem is lately addressed with deep learning methods. The most common approach is to leverage object detection models [9-15]. In the last decade, the accuracy and speed of these models has increased dramatically. Furthermore, most state-of-the-art object detection methods can be trained and applied with very little work, thanks to a standardisation effort of the ground-truth data format [16] and common deep-learning frameworks [17]. Reference data sets such as PubLayNet [6] and DocBank provide their data in the commonly accepted COCO format [16].
+While early approaches in document-layout analysis used rulebased algorithms and heuristics [8], the problem is lately addressed with deep learning methods. The most common approach is to leverage object detection models [9–15]. In the last decade, the accuracy and speed of these models has increased dramatically. Furthermore, most state-of-the-art object detection methods can be trained and applied with very little work, thanks to a standardisation effort of the ground-truth data format [16] and common deep-learning frameworks [17]. Reference data sets such as PubLayNet [6] and DocBank provide their data in the commonly accepted COCO format [16].
 
-Lately, new types of ML models for document-layout analysis have emerged in the community [18-21]. These models do not approach the problem of layout analysis purely based on an image representation of the page, as computer vision methods do. Instead, they combine the text tokens and image representation of a page in order to obtain a segmentation. While the reported accuracies appear to be promising, a broadly accepted data format which links geometric and textual features has yet to establish.
+Lately, new types of ML models for document-layout analysis have emerged in the community [18–21]. These models do not approach the problem of layout analysis purely based on an image representation of the page, as computer vision methods do. Instead, they combine the text tokens and image representation of a page in order to obtain a segmentation. While the reported accuracies appear to be promising, a broadly accepted data format which links geometric and textual features has yet to establish.
 
 ## 3 THE DOCLAYNET DATASET
 
-DocLayNet contains 80863 PDF pages. Among these, 7059 carry two instances of human annotations, and 1591 carry three. This amounts to 91104 total annotation instances. The annotations provide layout information in the shape of labeled, rectangular boundingboxes. We define 11 distinct labels for layout features, namely Caption, Footnote, Formula, List-item, Page-footer, Page-header, Picture, Section-header, Table, Text, and Title. Our reasoning for picking this particular label set is detailed in Section 4.
+DocLayNet contains 80863 PDF pages. Among these, 7059 carry two instances of human annotations, and 1591 carry three. This amounts to 91104 total annotation instances. The annotations provide layout information in the shape of labeled, rectangular boundingboxes. We define 11 distinct labels for layout features, namely Caption , Footnote , Formula , List-item , Page-footer, Page-header, Picture, Section-header , Table , Text, and Title. Our reasoning for picking this particular label set is detailed in Section 4.
 
 In addition to open intellectual property constraints for the source documents, we required that the documents in DocLayNet adhere to a few conditions. Firstly, we kept scanned documents to a minimum, since they introduce difficulties in annotation (see Section 4). As a second condition, we focussed on medium to large documents (&gt; 10 pages) with technical content, dense in complex tables, figures, plots and captions. Such documents carry a lot of information value, but are often hard to analyse with high accuracy due to their challenging layouts. Counterexamples of documents not included in the dataset are receipts, invoices, hand-written documents or photographs showing "text in the wild".
 
@@ -92,20 +97,20 @@ The annotation campaign was carried out in four phases. In phase one, we identif
 
 Table 1: DocLayNet dataset overview. Along with the frequency of each class label, we present the relative occurrence (as % of row "Total") in the train, test and validation sets. The inter-annotator agreement is computed as the mAP@0.5-0.95 metric between pairwise annotations from the triple-annotated pages, from which we obtain accuracy ranges.
 
-| class label    |   Count |   % of Total - Train |   % of Total - Test |   % of Total - Val | triple inter-annotator mAP @ 0.5-0.95 (%) - All   | triple inter-annotator mAP @ 0.5-0.95 (%) - Fin   | triple inter-annotator mAP @ 0.5-0.95 (%) - Man   | triple inter-annotator mAP @ 0.5-0.95 (%) - Sci   | triple inter-annotator mAP @ 0.5-0.95 (%) - Law   | triple inter-annotator mAP @ 0.5-0.95 (%) - Pat   | triple inter-annotator mAP @ 0.5-0.95 (%) - Ten   |
-|----------------|---------|----------------------|---------------------|--------------------|---------------------------------------------------|---------------------------------------------------|---------------------------------------------------|---------------------------------------------------|---------------------------------------------------|---------------------------------------------------|---------------------------------------------------|
-| Caption        |   22524 |                 2.04 |                1.77 |               2.32 | 84-89                                             | 40-61                                             | 86-92                                             | 94-99                                             | 95-99                                             | 69-78                                             | n/a                                               |
-| Footnote       |    6318 |                 0.60 |                0.31 |               0.58 | 83-91                                             | n/a                                               | 100                                               | 62-88                                             | 85-94                                             | n/a                                               | 82-97                                             |
-| Formula        |   25027 |                 2.25 |                1.90 |               2.96 | 83-85                                             | n/a                                               | n/a                                               | 84-87                                             | 86-96                                             | n/a                                               | n/a                                               |
-| List-item      |  185660 |                17.19 |               13.34 |              15.82 | 87-88                                             | 74-83                                             | 90-92                                             | 97-97                                             | 81-85                                             | 75-88                                             | 93-95                                             |
-| Page-footer    |   70878 |                 6.51 |                5.58 |               6.00 | 93-94                                             | 88-90                                             | 95-96                                             | 100                                               | 92-97                                             | 100                                               | 96-98                                             |
-| Page-header    |   58022 |                 5.10 |                6.70 |               5.06 | 85-89                                             | 66-76                                             | 90-94                                             | 98-100                                            | 91-92                                             | 97-99                                             | 81-86                                             |
-| Picture        |   45976 |                 4.21 |                2.78 |               5.31 | 69-71                                             | 56-59                                             | 82-86                                             | 69-82                                             | 80-95                                             | 66-71                                             | 59-76                                             |
-| Section-header |  142884 |                12.60 |               15.77 |              12.85 | 83-84                                             | 76-81                                             | 90-92                                             | 94-95                                             | 87-94                                             | 69-73                                             | 78-86                                             |
-| Table          |   34733 |                 3.20 |                2.27 |               3.60 | 77-81                                             | 75-80                                             | 83-86                                             | 98-99                                             | 58-80                                             | 79-84                                             | 70-85                                             |
-| Text           |  510377 |                45.82 |               49.28 |              45.00 | 84-86                                             | 81-86                                             | 88-93                                             | 89-93                                             | 87-92                                             | 71-79                                             | 87-95                                             |
-| Title          |    5071 |                 0.47 |                0.30 |               0.50 | 60-72                                             | 24-63                                             | 50-63                                             | 94-100                                            | 82-96                                             | 68-79                                             | 24-56                                             |
-| Total          | 1107470 |               941123 |               99816 |              66531 | 82-83                                             | 71-74                                             | 79-81                                             | 89-94                                             | 86-91                                             | 71-76                                             | 68-85                                             |
+| class label    |   Count  | % of Total  - Train Test Val    | triple inter-annotator mAP @ 0.5-0.95 (%)   | triple inter-annotator mAP @ 0.5-0.95 (%) - All Fin Man Sci Law Pat Ten   | triple inter-annotator mAP @ 0.5-0.95 (%)   |
+|----------------|----------|---------------------------------|---------------------------------------------|---------------------------------------------------------------------------|---------------------------------------------|
+| Caption        |    22524 | 2.04 1.77 2.32                  |                                             | 84-89 40-61 86-92 94-99 95-99 69-78 n/a                                   |                                             |
+| Footnote       |     6318 | 0.60 0.31 0.58                  |                                             |                                                                           | 83-91 n/a 100 62-88 85-94 n/a 82-97         |
+| Formula        |    25027 | 2.25 1.90 2.96                  |                                             | 83-85 n/a n/a 84-87 86-96 n/a n/a                                         |                                             |
+| List-item      |   185660 | 17.19 13.34 15.82               | 87-88 74-83 90-92 97-97 81-85 75-88 93-95   |                                                                           |                                             |
+| Page-footer    |    70878 | 6.51 5.58 6.00                  |                                             |                                                                           | 93-94 88-90 95-96 100 92-97 100 96-98       |
+| Page-header    |    58022 | 5.10 6.70 5.06                  |                                             |                                                                           | 85-89 66-76 90-94 98-100 91-92 97-99 81-86  |
+| Picture        |    45976 | 4.21 2.78 5.31                  | 69-71 56-59 82-86 69-82 80-95 66-71 59-76   |                                                                           |                                             |
+| Section-header |   142884 | 12.60 15.77 12.85               | 83-84 76-81 90-92 94-95 87-94 69-73 78-86   |                                                                           |                                             |
+| Table          |    34733 | 3.20 2.27 3.60                  |                                             | 77-81 75-80 83-86 98-99 58-80 79-84 70-85                                 |                                             |
+| Text           |   510377 | 45.82 49.28 45.00               | 84-86 81-86 88-93 89-93 87-92 71-79 87-95   |                                                                           |                                             |
+| Title          |     5071 | 0.47 0.30 0.50                  |                                             | 60-72 24-63 50-63 94-100 82-96 68-79 24-56                                |                                             |
+| Total          |  1107470 | 941123 99816 66531              | 82-83 71-74 79-81 89-94 86-91 71-76 68-85   |                                                                           |                                             |
 
 Figure 3: Corpus Conversion Service annotation user interface. The PDF page is shown in the background, with overlaid text-cells (in darker shades). The annotation boxes can be drawn by dragging a rectangle over each segment with the respective label from the palette on the right.
 
@@ -117,7 +122,7 @@ Preparation work included uploading and parsing the sourced PDF documents in the
 
 Phase 2: Label selection and guideline. We reviewed the collected documents and identified the most common structural features they exhibit. This was achieved by identifying recurrent layout elements and lead us to the definition of 11 distinct class labels. These 11 class labels are Caption, Footnote, Formula, List-item, Pagefooter, Page-header, Picture, Section-header, Table, Text, and Title. Critical factors that were considered for the choice of these class labels were (1) the overall occurrence of the label, (2) the specificity of the label, (3) recognisability on a single page (i.e. no need for context from previous or next page) and (4) overall coverage of the page. Specificity ensures that the choice of label is not ambiguous, while coverage ensures that all meaningful items on a page can be annotated. We refrained from class labels that are very specific to a document category, such as Abstract in the Scientific Articles category. We also avoided class labels that are tightly linked to the semantics of the text. Labels such as Author and Affiliation, as seen in DocBank, are often only distinguishable by discriminating on the textual content of an element, which goes beyond visual layout recognition, in particular outside the Scientific Articles category.
 
-[3 https://arxiv.org/](https://arxiv.org/)
+3 https://arxiv.org/
 
 At first sight, the task of visual document-layout interpretation appears intuitive enough to obtain plausible annotations in most cases. However, during early trial-runs in the core team, we observed many cases in which annotators use different annotation styles, especially for documents with challenging layouts. For example, if a figure is presented with subfigures, one annotator might draw a single figure bounding-box, while another might annotate each subfigure separately. The same applies for lists, where one might annotate all list items in one block or each list item separately. In essence, we observed that challenging layouts would be annotated in different but plausible ways. To illustrate this, we show in Figure 4 multiple examples of plausible but inconsistent annotations on the same pages.
 
@@ -146,20 +151,20 @@ Phase 4: Production annotation. The previously selected 80K pages were annotated
 
 Table 2: Prediction performance (mAP@0.5-0.95) of object detection networks on DocLayNet test set. The MRCNN (Mask R-CNN) and FRCNN (Faster R-CNN) models with ResNet-50 or ResNet-101 backbone were trained based on the network architectures from the detectron2 model zoo (Mask R-CNN R50, R101-FPN 3x, Faster R-CNN R101-FPN 3x), with default configurations. The YOLO implementation utilized was YOLOv5x6 [13]. All models were initialised using pre-trained weights from the COCO 2017 dataset.
 
-|                | human   |   MRCNN - R50 |   MRCNN - R101 |   FRCNN - R101 |   YOLO - v5x6 |
-|----------------|---------|---------------|----------------|----------------|---------------|
-| Caption        | 84-89   |          68.4 |           71.5 |           70.1 |          77.7 |
-| Footnote       | 83-91   |          70.9 |           71.8 |           73.7 |          77.2 |
-| Formula        | 83-85   |          60.1 |           63.4 |           63.5 |          66.2 |
-| List-item      | 87-88   |          81.2 |           80.8 |           81.0 |          86.2 |
-| Page-footer    | 93-94   |          61.6 |           59.3 |           58.9 |          61.1 |
-| Page-header    | 85-89   |          71.9 |           70.0 |           72.0 |          67.9 |
-| Picture        | 69-71   |          71.7 |           72.7 |           72.0 |          77.1 |
-| Section-header | 83-84   |          67.6 |           69.3 |           68.4 |          74.6 |
-| Table          | 77-81   |          82.2 |           82.9 |           82.2 |          86.3 |
-| Text           | 84-86   |          84.6 |           85.8 |           85.4 |          88.1 |
-| Title          | 60-72   |          76.7 |           80.4 |           79.9 |          82.7 |
-| All            | 82-83   |          72.4 |           73.5 |           73.4 |          76.8 |
+|                | human    | MRCNN FRCNN YOLO   | R50 R101 R101 v5x6   |
+|----------------|----------|--------------------|----------------------|
+| Caption        | 84-89    |                    | 68.4 71.5 70.1 77.7  |
+| Footnote       | 83-91    |                    | 70.9 71.8 73.7 77.2  |
+| Formula        | 83-85    |                    | 60.1 63.4 63.5 66.2  |
+| List-item      | 87-88    |                    | 81.2 80.8 81.0 86.2  |
+| Page-footer    | 93-94    |                    | 61.6 59.3 58.9 61.1  |
+| Page-header    | 85-89    |                    | 71.9 70.0 72.0 67.9  |
+| Picture        | 69-71    |                    | 71.7 72.7 72.0 77.1  |
+| Section-header | 83-84    |                    | 67.6 69.3 68.4 74.6  |
+| Table          | 77-81    |                    | 82.2 82.9 82.2 86.3  |
+| Text           | 84-86    |                    | 84.6 85.8 85.4 88.1  |
+| Title          | 60-72    |                    | 76.7 80.4 79.9 82.7  |
+| All            | 82-83    |                    | 72.4 73.5 73.4 76.8  |
 
 ## 5 EXPERIMENTS
 
@@ -173,24 +178,24 @@ In this section, we will present several aspects related to the performance of o
 
 ## Baselines for Object Detection
 
-In Table 2, we present baseline experiments (given in mAP) on Mask R-CNN [12], Faster R-CNN [11], and YOLOv5 [13]. Both training and evaluation were performed on RGB images with dimensions of 1025×1025 pixels. For training, we only used one annotation in case of redundantly annotated pages. As one can observe, the variation in mAP between the models is rather low, but overall between 6 and 10% lower than the mAP computed from the pairwise human annotations on triple-annotated pages. This gives a good indication that the DocLayNet dataset poses a worthwhile challenge for the research community to close the gap between human recognition and ML approaches. It is interesting to see that Mask R-CNN and Faster R-CNN produce very comparable mAP scores, indicating that pixel-based image segmentation derived from bounding-boxes does not help to obtain better predictions. On the other hand, the more recent Yolov5x model does very well and even out-performs humans on selected labels such as Text, Table and Picture. This is not entirely surprising, as Text, Table and Picture are abundant and the most visually distinctive in a document.
+In Table 2, we present baseline experiments (given in mAP) on Mask R-CNN [12], Faster R-CNN [11], and YOLOv5 [13]. Both training and evaluation were performed on RGB images with dimensions of 1025×1025 pixels. For training, we only used one annotation in case of redundantly annotated pages. As one can observe, the variation in mAP between the models is rather low, but overall between 6 and 10% lower than the mAP computed from the pairwise human annotations on triple-annotated pages. This gives a good indication that the DocLayNet dataset poses a worthwhile challenge for the research community to close the gap between human recognition and ML approaches. It is interesting to see that Mask R-CNN and Faster R-CNN produce very comparable mAP scores, indicating that pixel-based image segmentation derived from bounding-boxes does not help to obtain better predictions. On the other hand, the more recent Yolov5x model does very well and even out-performs humans on selected labels such as Text , Table and Picture. This is not entirely surprising, as Text, Table and Picture are abundant and the most visually distinctive in a document.
 
 Table 3: Performance of a Mask R-CNN R50 network in mAP@0.5-0.95 scores trained on DocLayNet with different class label sets. The reduced label sets were obtained by either down-mapping or dropping labels.
 
-| Class-count    |   11 | 6       | 5       | 4       |
-|----------------|------|---------|---------|---------|
-| Caption        |   68 | Text    | Text    | Text    |
-| Footnote       |   71 | Text    | Text    | Text    |
-| Formula        |   60 | Text    | Text    | Text    |
-| List-item      |   81 | Text    | 82      | Text    |
-| Page-footer    |   62 | 62      | -       | -       |
-| Page-header    |   72 | 68      | -       | -       |
-| Picture        |   72 | 72      | 72      | 72      |
-| Section-header |   68 | 67      | 69      | 68      |
-| Table          |   82 | 83      | 82      | 82      |
-| Text           |   85 | 84      | 84      | 84      |
-| Title          |   77 | Sec.-h. | Sec.-h. | Sec.-h. |
-| Overall        |   72 | 73      | 78      | 77      |
+| Class-count    | 11 6 5 4                   |
+|----------------|----------------------------|
+| Caption        | 68 Text Text Text          |
+| Footnote       | 71 Text Text Text          |
+| Formula        | 60 Text Text Text          |
+| List-item      | 81 Text 82 Text            |
+| Page-footer    | 62 62 - -                  |
+| Page-header    | 72 68 - -                  |
+| Picture        | 72 72 72 72                |
+| Section-header | 68 67 69 68                |
+| Table          | 82 83 82 82                |
+| Text           | 85 84 84 84                |
+| Title          | 77 Sec.-h. Sec.-h. Sec.-h. |
+| Overall        | 72 73 78 77                |
 
 ## Learning Curve
 
@@ -200,48 +205,48 @@ One of the fundamental questions related to any dataset is if it is "large enoug
 
 The choice and number of labels can have a significant effect on the overall model performance. Since PubLayNet, DocBank and DocLayNet all have different label sets, it is of particular interest to understand and quantify this influence of the label set on the model performance. We investigate this by either down-mapping labels into more common ones (e.g. Caption→Text) or excluding them from the annotations entirely. Furthermore, it must be stressed that all mappings and exclusions were performed on the data before model training. In Table 3, we present the mAP scores for a Mask R-CNN R50 network on different label sets. Where a label is down-mapped, we show its corresponding label, otherwise it was excluded. We present three different label sets, with 6, 5 and 4 different labels respectively. The set of 5 labels contains the same labels as PubLayNet. However, due to the different definition of lists in PubLayNet (grouped list-items) versus DocLayNet (separate list-items), the label set of size 4 is the closest to PubLayNet, in the assumption that the List is down-mapped to Text in PubLayNet. The results in Table 3 show that the prediction accuracy on the remaining class labels does not change significantly when other classes are merged into them. The overall macro-average improves by around 5%, in particular when Page-footer and Page-header are excluded.
 
-Table 4: Performance of a Mask R-CNN R50 network with document-wise and page-wise split for different label sets. Naive page-wise split will result in tildelow10% point improvement.
+Table 4: Performance of a Mask R-CNN R50 network with document-wise and page-wise split for different label sets. Naive page-wise split will result in ~10% point improvement.
 
-| Class-count - Split   |   11 - Doc |   11 - Page |   5 - Doc |   5 - Page |
-|-----------------------|------------|-------------|-----------|------------|
-| Caption               |         68 |          83 |           |            |
-| Footnote              |         71 |          84 |           |            |
-| Formula               |         60 |          66 |           |            |
-| List-item             |         81 |          88 |        82 |         88 |
-| Page-footer           |         62 |          89 |           |            |
-| Page-header           |         72 |          90 |           |            |
-| Picture               |         72 |          82 |        72 |         82 |
-| Section-header        |         68 |          83 |        69 |         83 |
-| Table                 |         82 |          89 |        82 |         90 |
-| Text                  |         85 |          91 |        84 |         90 |
-| Title                 |         77 |          81 |           |            |
-| All                   |         72 |          84 |        78 |         87 |
+| Class-count  - Split    | 11  - Doc Page    | 5 - Doc Page   |
+|-------------------------|-------------------|----------------|
+| Caption                 | 68 83             |                |
+| Footnote                | 71 84             |                |
+| Formula                 | 60 66             |                |
+| List-item               | 81 88             | 82 88          |
+| Page-footer             | 62 89             |                |
+| Page-header             | 72 90             |                |
+| Picture                 | 72 82             | 72 82          |
+| Section-header          | 68 83             | 69 83          |
+| Table                   | 82 89             | 82 90          |
+| Text                    | 85 91             | 84 90          |
+| Title                   | 77 81             |                |
+| All                     | 72 84             | 78 87          |
 
 ## Impact of Document Split in Train and Test Set
 
-Many documents in DocLayNet have a unique styling. In order to avoid overfitting on a particular style, we have split the train-, test- and validation-sets of DocLayNet on document boundaries, i.e. every document contributes pages to only one set. To the best of our knowledge, this was not considered in PubLayNet or DocBank. To quantify how this affects model performance, we trained and evaluated a Mask R-CNN R50 model on a modified dataset version. Here, the train-, test- and validation-sets were obtained by a randomised draw over the individual pages. As can be seen in Table 4, the difference in model performance is surprisingly large: pagewise splitting gains ˜10% in mAP over the document-wise splitting. Thus, random page-wise splitting of DocLayNet can easily lead to accidental overestimation of model performance and should be avoided.
+Many documents in DocLayNet have a unique styling. In order to avoid overfitting on a particular style, we have split the train-, test- and validation-sets of DocLayNet on document boundaries, i.e. every document contributes pages to only one set. To the best of our knowledge, this was not considered in PubLayNet or DocBank. To quantify how this affects model performance, we trained and evaluated a Mask R-CNN R50 model on a modified dataset version. Here, the train-, test- and validation-sets were obtained by a randomised draw over the individual pages. As can be seen in Table 4, the difference in model performance is surprisingly large: pagewise splitting gains 10% in mAP over the document-wise splitting. ˜ Thus, random page-wise splitting of DocLayNet can easily lead to accidental overestimation of model performance and should be avoided.
 
 ## Dataset Comparison
 
-Throughout this paper, we claim that DocLayNet's wider variety of document layouts leads to more robust layout detection models. In Table 5, we provide evidence for that. We trained models on each of the available datasets (PubLayNet, DocBank and DocLayNet) and evaluated them on the test sets of the other datasets. Due to the different label sets and annotation styles, a direct comparison is not possible. Hence, we focussed on the common labels among the datasets. Between PubLayNet and DocLayNet, these are Picture, Table 5: Prediction Performance (mAP@0.5-0.95) of a Mask R-CNN R50 network across the PubLayNet, DocBank &amp; DocLayNet data-sets. By evaluating on common label classes of each dataset, we observe that the DocLayNet-trained model has much less pronounced variations in performance across all datasets.
+Throughout this paper, we claim that DocLayNet's wider variety of document layouts leads to more robust layout detection models. In Table 5, we provide evidence for that. We trained models on each of the available datasets (PubLayNet, DocBank and DocLayNet) and evaluated them on the test sets of the other datasets. Due to the different label sets and annotation styles, a direct comparison is not possible. Hence, we focussed on the common labels among the datasets. Between PubLayNet and DocLayNet, these are Picture, KDD '22, August 14–18, 2022, Washington, DC, USA Birgit Pfitzmann, Christoph Auer, Michele Dolfi, Ahmed S. Nassar, and Peter Staar Table 5: Prediction Performance (mAP@0.5-0.95) of a Mask R-CNN R50 network across the PubLayNet, DocBank &amp; DocLayNet data-sets. By evaluating on common label classes of each dataset, we observe that the DocLayNet-trained model has much less pronounced variations in performance across all datasets.
 
-| Training on     | labels     |   Testing on - PLN | Testing on - DB   |   Testing on - DLN |
-|-----------------|------------|--------------------|-------------------|--------------------|
-| PubLayNet (PLN) | Figure     |                 96 | 43                |                 23 |
-| PubLayNet (PLN) | Sec-header |                 87 | -                 |                 32 |
-|                 | Table      |                 95 | 24                |                 49 |
-|                 | Text       |                 96 | -                 |                 42 |
-|                 | total      |                 93 | 34                |                 30 |
-| DocBank (DB)    | Figure     |                 77 | 71                |                 31 |
-| DocBank (DB)    | Table      |                 19 | 65                |                 22 |
-| DocBank (DB)    | total      |                 48 | 68                |                 27 |
-| DocLayNet (DLN) | Figure     |                 67 | 51                |                 72 |
-| DocLayNet (DLN) | Sec-header |                 53 | -                 |                 68 |
-|                 | Table      |                 87 | 43                |                 82 |
-|                 | Text       |                 77 | -                 |                 84 |
-|                 | total      |                 59 | 47                |                 78 |
+| Training on     | labels     | Testing on   | Testing on - PLN DB DLN   |
+|-----------------|------------|--------------|---------------------------|
+| PubLayNet (PLN) | Figure     |              | 96 43 23                  |
+| PubLayNet (PLN) | Sec-header |              | 87 - 32                   |
+| PubLayNet (PLN) | Table      |              | 95 24 49                  |
+| PubLayNet (PLN) | Text       |              | 96 - 42                   |
+| PubLayNet (PLN) | total      |              | 93 34 30                  |
+| DocBank (DB)    | Figure     |              | 77 71 31                  |
+| DocBank (DB)    | Table      |              | 19 65 22                  |
+| DocBank (DB)    | total      |              | 48 68 27                  |
+| DocLayNet (DLN) | Figure     |              | 67 51 72                  |
+| DocLayNet (DLN) | Sec-header |              | 53 - 68                   |
+| DocLayNet (DLN) | Table      |              | 87 43 82                  |
+| DocLayNet (DLN) | Text       |              | 77 - 84                   |
+| DocLayNet (DLN) | total      |              | 59 47 78                  |
 
-Section-header, Table and Text. Before training, we either mapped or excluded DocLayNet's other labels as specified in table 3, and also PubLayNet's List to Text. Note that the different clustering of lists (by list-element vs. whole list objects) naturally decreases the mAP score for Text.
+Section-header , Table and Text. Before training, we either mapped or excluded DocLayNet's other labels as specified in table 3, and also PubLayNet's List to Text. Note that the different clustering of lists (by list-element vs. whole list objects) naturally decreases the mAP score for Text.
 
 For comparison of DocBank with DocLayNet, we trained only on Picture and Table clusters of each dataset. We had to exclude Text because successive paragraphs are often grouped together into a single object in DocBank. This paragraph grouping is incompatible with the individual paragraphs of DocLayNet. As can be seen in Table 5, DocLayNet trained models yield better performance compared to the previous datasets. It is noteworthy that the models trained on PubLayNet and DocBank perform very well on their own test set, but have a much lower performance on the foreign datasets. While this also applies to DocLayNet, the difference is far less pronounced. Thus we conclude that DocLayNet trained models are overall more robust and will produce better results for challenging, unseen layouts.
 
@@ -259,18 +264,18 @@ To date, there is still a significant gap between human and ML accuracy on the l
 
 ## REFERENCES
 
-- [1] Max Göbel, Tamir Hassan, Ermelinda Oro, and Giorgio Orsi. Icdar 2013 table competition. In 2013 12th International Conference on Document Analysis and Recognition, pages 1449-1453, 2013.
-- [2] Christian Clausner, Apostolos Antonacopoulos, and Stefan Pletschacher. Icdar2017 competition on recognition of documents with complex layouts - rdcl2017. In 2017 14th IAPR International Conference on Document Analysis and Recognition (ICDAR), volume 01, pages 1404-1410, 2017.
+- [1] Max Göbel, Tamir Hassan, Ermelinda Oro, and Giorgio Orsi. Icdar 2013 table competition. In 2013 12th International Conference on Document Analysis and Recognition, pages 1449–1453, 2013.
+- [2] Christian Clausner, Apostolos Antonacopoulos, and Stefan Pletschacher. Icdar2017 competition on recognition of documents with complex layouts - rdcl2017. In 2017 14th IAPR International Conference on Document Analysis and Recognition (ICDAR), volume 01, pages 1404–1410, 2017.
 - [3] Hervé Déjean, Jean-Luc Meunier, Liangcai Gao, Yilun Huang, Yu Fang, Florian Kleber, and Eva-Maria Lang. ICDAR 2019 Competition on Table Detection and Recognition (cTDaR), April 2019. http://sac.founderit.com/.
-- [4] Antonio Jimeno Yepes, Peter Zhong, and Douglas Burdick. Competition on scientific literature parsing. In Proceedings of the International Conference on Document Analysis and Recognition, ICDAR, pages 605-617. LNCS 12824, SpringerVerlag, sep 2021.
-- [5] Logan Markewich, Hao Zhang, Yubin Xing, Navid Lambert-Shirzad, Jiang Zhexin, Roy Lee, Zhi Li, and Seok-Bum Ko. Segmentation for document layout analysis: not dead yet. International Journal on Document Analysis and Recognition (IJDAR), pages 1-11, 01 2022.
-- [6] Xu Zhong, Jianbin Tang, and Antonio Jimeno-Yepes. Publaynet: Largest dataset ever for document layout analysis. In Proceedings of the International Conference on Document Analysis and Recognition, ICDAR, pages 1015-1022, sep 2019.
-- [7] Minghao Li, Yiheng Xu, Lei Cui, Shaohan Huang, Furu Wei, Zhoujun Li, and Ming Zhou. Docbank: A benchmark dataset for document layout analysis. In Proceedings of the 28th International Conference on Computational Linguistics, COLING, pages 949-960. International Committee on Computational Linguistics, dec 2020.
+- [4] Antonio Jimeno Yepes, Peter Zhong, and Douglas Burdick. Competition on scientific literature parsing. In Proceedings of the International Conference on Document Analysis and Recognition, ICDAR, pages 605–617. LNCS 12824, SpringerVerlag, sep 2021.
+- [5] Logan Markewich, Hao Zhang, Yubin Xing, Navid Lambert-Shirzad, Jiang Zhexin, Roy Lee, Zhi Li, and Seok-Bum Ko. Segmentation for document layout analysis: not dead yet. International Journal on Document Analysis and Recognition (IJDAR), pages 1–11, 01 2022.
+- [6] Xu Zhong, Jianbin Tang, and Antonio Jimeno-Yepes. Publaynet: Largest dataset ever for document layout analysis. In Proceedings of the International Conference on Document Analysis and Recognition, ICDAR, pages 1015–1022, sep 2019.
+- [7] Minghao Li, Yiheng Xu, Lei Cui, Shaohan Huang, Furu Wei, Zhoujun Li, and Ming Zhou. Docbank: A benchmark dataset for document layout analysis. In Proceedings of the 28th International Conference on Computational Linguistics, COLING, pages 949–960. International Committee on Computational Linguistics, dec 2020.
 - [8] Riaz Ahmad, Muhammad Tanvir Afzal, and M. Qadir. Information extraction from pdf sources based on rule-based system using integrated formats. In SemWebEval@ESWC, 2016.
-- [9] Ross B. Girshick, Jeff Donahue, Trevor Darrell, and Jitendra Malik. Rich feature hierarchies for accurate object detection and semantic segmentation. In IEEE Conference on Computer Vision and Pattern Recognition, CVPR, pages 580-587. IEEE Computer Society, jun 2014.
-- [10] Ross B. Girshick. Fast R-CNN. In 2015 IEEE International Conference on Computer Vision, ICCV, pages 1440-1448. IEEE Computer Society, dec 2015.
-- [11] Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun. Faster r-cnn: Towards real-time object detection with region proposal networks. IEEE Transactions on Pattern Analysis and Machine Intelligence, 39(6):1137-1149, 2017.
-- [12] Kaiming He, Georgia Gkioxari, Piotr Dollár, and Ross B. Girshick. Mask R-CNN. In IEEE International Conference on Computer Vision, ICCV, pages 2980-2988. IEEE Computer Society, Oct 2017.
+- [9] Ross B. Girshick, Jeff Donahue, Trevor Darrell, and Jitendra Malik. Rich feature hierarchies for accurate object detection and semantic segmentation. In IEEE Conference on Computer Vision and Pattern Recognition, CVPR, pages 580–587. IEEE Computer Society, jun 2014.
+- [10] Ross B. Girshick. Fast R-CNN. In 2015 IEEE International Conference on Computer Vision, ICCV, pages 1440–1448. IEEE Computer Society, dec 2015.
+- [11] Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun. Faster r-cnn: Towards real-time object detection with region proposal networks. IEEE Transactions on Pattern Analysis and Machine Intelligence, 39(6):1137–1149, 2017.
+- [12] Kaiming He, Georgia Gkioxari, Piotr Dollár, and Ross B. Girshick. Mask R-CNN. In IEEE International Conference on Computer Vision, ICCV, pages 2980–2988. IEEE Computer Society, Oct 2017.
 - [13] Glenn Jocher, Alex Stoken, Ayush Chaurasia, Jirka Borovec, NanoCode012, TaoXie, Yonghye Kwon, Kalen Michael, Liu Changyu, Jiacong Fang, Abhiram V, Laughing, tkianai, yxNONG, Piotr Skalski, Adam Hogan, Jebastin Nadar, imyhxy, Lorenzo Mammana, Alex Wang, Cristi Fati, Diego Montes, Jan Hajek, Laurentiu
 
 Figure 6: Example layout predictions on selected pages from the DocLayNet test-set. (A, D) exhibit favourable results on coloured backgrounds. (B, C) show accurate list-item and paragraph differentiation despite densely-spaced lines. (E) demonstrates good table and figure distinction. (F) shows predictions on a Chinese patent with multiple overlaps, label confusion and missing boxes.
@@ -283,9 +288,9 @@ Diaconu, Mai Thanh Minh, Marc, albinxavi, fatih, oleg, and wanghao yang. ultraly
 - [15] Mingxing Tan, Ruoming Pang, and Quoc V. Le. Efficientdet: Scalable and efficient object detection. CoRR, abs/1911.09070, 2019.
 - [16] Tsung-Yi Lin, Michael Maire, Serge J. Belongie, Lubomir D. Bourdev, Ross B. Girshick, James Hays, Pietro Perona, Deva Ramanan, Piotr Dollár, and C. Lawrence Zitnick. Microsoft COCO: common objects in context, 2014.
 - [17] Yuxin Wu, Alexander Kirillov, Francisco Massa, Wan-Yen Lo, and Ross Girshick. Detectron2, 2019.
-- [18] Nikolaos Livathinos, Cesar Berrospi, Maksym Lysak, Viktor Kuropiatnyk, Ahmed Nassar, Andre Carvalho, Michele Dolfi, Christoph Auer, Kasper Dinkla, and Peter W. J. Staar. Robust pdf document conversion using recurrent neural networks. In Proceedings of the 35th Conference on Artificial Intelligence, AAAI, pages 1513715145, feb 2021.
-- [19] Yiheng Xu, Minghao Li, Lei Cui, Shaohan Huang, Furu Wei, and Ming Zhou. Layoutlm: Pre-training of text and layout for document image understanding. In Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, KDD, pages 1192-1200, New York, USA, 2020. Association for Computing Machinery.
+- [18] Nikolaos Livathinos, Cesar Berrospi, Maksym Lysak, Viktor Kuropiatnyk, Ahmed Nassar, Andre Carvalho, Michele Dolfi, Christoph Auer, Kasper Dinkla, and Peter W. J. Staar. Robust pdf document conversion using recurrent neural networks. In Proceedings of the 35th Conference on Artificial Intelligence, AAAI, pages 15137– 15145, feb 2021.
+- [19] Yiheng Xu, Minghao Li, Lei Cui, Shaohan Huang, Furu Wei, and Ming Zhou. Layoutlm: Pre-training of text and layout for document image understanding. In Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, KDD, pages 1192–1200, New York, USA, 2020. Association for Computing Machinery.
 - [20] Shoubin Li, Xuyan Ma, Shuaiqun Pan, Jun Hu, Lin Shi, and Qing Wang. Vtlayout: Fusion of visual and text features for document layout analysis, 2021.
 - [21] Peng Zhang, Can Li, Liang Qiao, Zhanzhan Cheng, Shiliang Pu, Yi Niu, and Fei Wu. Vsr: A unified framework for document layout analysis combining vision, semantics and relations, 2021.
-- [22] Peter W J Staar, Michele Dolfi, Christoph Auer, and Costas Bekas. Corpus conversion service: A machine learning platform to ingest documents at scale. In Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, KDD, pages 774-782. ACM, 2018.
+- [22] Peter W J Staar, Michele Dolfi, Christoph Auer, and Costas Bekas. Corpus conversion service: A machine learning platform to ingest documents at scale. In Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, KDD, pages 774–782. ACM, 2018.
 - [23] Connor Shorten and Taghi M. Khoshgoftaar. A survey on image data augmentation for deep learning. Journal of Big Data, 6(1):60, 2019.
